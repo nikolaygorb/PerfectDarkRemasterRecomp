@@ -35,8 +35,9 @@ mnk_sensitivity = 1.0
 
 # Native mouse look (src/mod/mouse_look/): on foot the mouse turns the camera
 # directly - 1:1, without the game's stick dead zone and response curve.
-# Elsewhere (menus, hoverbike, CamSpy) the mouse falls back to the emulated
-# right stick above (mnk_sensitivity).
+# In menus the mouse is a pointer (pdr_menu_mouse); the CamSpy, hoverbike and
+# guided rocket are steered by pdr_mouse_devices below. With those off the
+# mouse falls back to the emulated right stick above (mnk_sensitivity).
 pdr_mouse_look = true
 # Camera turn per mouse count = 0.022 deg x this (same scale as Source games).
 pdr_mouse_sensitivity = 2.0
@@ -51,21 +52,21 @@ pdr_mouse_zoom_sensitivity = 1.0
 # Keyboard bindings (default values)
 # ─────────────────────────────────────────────────────────────
 # Format: comma-separated list of keys, optional modifiers (Shift+, Ctrl+, Alt+)
-# Mouse buttons: LMB, RMB, MMB
+# Mouse buttons: LMB, RMB, MMB, MB4, MB5 (side buttons); wheel: WheelUp, WheelDown
 
 # Controller buttons
 keybind_a = "Semicolon,Space"          # A button
-keybind_b = "Quote,Backspace"          # B button
+keybind_b = "Quote,Backspace,C"        # B button
 keybind_x = "Q"                        # X button
 keybind_y = "E"                        # Y button
 
 # Triggers (analog)
-keybind_left_trigger = "I,RMB"       # Left trigger (aim)
-keybind_right_trigger = "O,LMB"      # Right trigger (fire)
+keybind_left_trigger = "I,RMB"         # Left trigger (aim)
+keybind_right_trigger = "O,LMB"        # Right trigger (fire)
 
 # Shoulder buttons
-keybind_left_shoulder = "1"            # Left shoulder (LB)
-keybind_right_shoulder = "3"           # Right shoulder (RB)
+keybind_left_shoulder = "1,R"          # Left shoulder (LB)
+keybind_right_shoulder = "3,T"         # Right shoulder (RB)
 
 # Left stick (analog)
 keybind_lstick_up = "W"                # Left stick up
@@ -96,3 +97,28 @@ keybind_guide = ""                     # Guide button (empty = disabled)
 
 # Mod hotkeys
 bind_third_person = "V"                # Toggle third-person camera (pdr_tp_*)
+
+# PC controls (src/mod/pc_controls/, implemented by game-side hooks).
+# Point and click in game menus: LMB select, RMB back, wheel scrolls.
+pdr_menu_mouse = true
+# Button prompts in game texts show the bound keys while playing on keyboard.
+pdr_keyboard_prompts = true
+# Mouse steering for the CamSpy, hoverbike and guided Slayer rocket.
+pdr_mouse_devices = true
+pdr_mouse_device_sensitivity = 1.0
+# 30 retains the original game's response; smaller values reduce its dead zone.
+pdr_deadzone_left = 30
+pdr_deadzone_right = 30
+
+# Advanced Control, the options of Rare's 2010 title update (src/mod/advanced_control/).
+# false keeps each weapon's chosen function (secondary fire) instead of resetting it.
+pdr_secondary_fire_reset = true
+# Not aiming, the crosshair stays centred instead of swinging as you turn.
+pdr_lock_sight = false
+# Stick look speed while aiming, 0-255 (128 = the update's default); -1 = this version's.
+pdr_aim_sensitivity = -1
+# Controller layouts (a gamepad only, not in menus): Southpaw swaps the sticks, Legacy
+# turns with the left stick and strafes with the right, both: only up/down swapped.
+pdr_southpaw = false
+pdr_legacy_controls = false
+pdr_swap_triggers = false

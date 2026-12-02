@@ -10,6 +10,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 #include "../../game_cvars.h"
 
@@ -56,7 +57,8 @@ namespace mouse_look
     }
   }
 
-  void MouseLook::Attach(rex::ui::Window *window, rex::ui::ImGuiDrawer *imgui)
+  void MouseLook::Attach(rex::ui::Window *window, rex::ui::ImGuiDrawer *imgui,
+                         std::function<bool()> overlay_open)
   {
     if (!window)
     {
@@ -71,6 +73,7 @@ namespace mouse_look
       window_ = window;
       ui_ = &window->app_context();
       imgui_ = imgui;
+      overlay_open_ = std::move(overlay_open);
       // Assumed focused until told otherwise, like the mnk driver does: the
       // window may not report its state yet and a focus event may never come.
       has_focus_ = true;
@@ -136,7 +139,13 @@ namespace mouse_look
 
   bool MouseLook::OverlayWantsMouse() const
   {
-    return imgui_ && imgui_->GetIO().WantCaptureMouse;
+    return (overlay_open_ && overlay_open_()) || (imgui_ && imgui_->GetIO().WantCaptureMouse);
+  }
+
+  bool MouseLook::OverlayActive() const
+  {
+    std::lock_guard lock(mu_);
+    return OverlayWantsMouse();
   }
 
   MouseLook::UiTask MouseLook::BeginEngageLocked()
@@ -213,8 +222,9 @@ namespace mouse_look
         pending_dx_ = pending_dy_ = 0.0;
         phase_ = Phase::kIdle;
       }
-      // Only now: mnk re-captures on its next poll, after the pointer is free.
-      rex::input::mnk::SetMouseLookActive(true);
+      // An in-game PC menu keeps the pointer free after this release.
+      std::lock_guard lock(mu_);
+      rex::input::mnk::SetMouseLookActive(!suspended_);
     };
   }
 
@@ -266,6 +276,31 @@ namespace mouse_look
 
   std::optional<Turn> MouseLook::Consume(double extra_scale)
   {
+    return ConsumeInternal(extra_scale, false);
+  }
+
+  std::optional<Motion> MouseLook::ConsumeMotion()
+  {
+    const auto motion = ConsumeInternal(1.0, true);
+    if (!motion) return std::nullopt;
+    return Motion{motion->yaw, motion->pitch};
+  }
+
+  void MouseLook::SetSuspended(bool suspended)
+  {
+    UiTask task;
+    {
+      std::lock_guard lock(mu_);
+      if (suspended_ == suspended) return;
+      suspended_ = suspended;
+      if (suspended) task = BeginReleaseLocked();
+      if (!task && phase_ == Phase::kIdle) rex::input::mnk::SetMouseLookActive(!suspended);
+    }
+    Post(std::move(task));
+  }
+
+  std::optional<Turn> MouseLook::ConsumeInternal(double extra_scale, bool raw)
+  {
     UiTask task;
     std::optional<Turn> result;
     {
@@ -274,7 +309,9 @@ namespace mouse_look
       last_consume_ = now;
 
       const bool want =
-          REXCVAR_GET(pdr_mouse_look) && window_ && has_focus_ && !OverlayWantsMouse();
+          (raw ? REXCVAR_GET(pdr_mouse_devices) : REXCVAR_GET(pdr_mouse_look)) &&
+          rex::cvar::Query<bool>("mnk_mode") && rex::cvar::Query<bool>("mnk_mouse") &&
+          !suspended_ && window_ && has_focus_ && !OverlayWantsMouse();
       if (!want)
       {
         task = BeginReleaseLocked();
@@ -308,7 +345,7 @@ namespace mouse_look
           break;
 
         case Phase::kEngaged:
-          result = TakeTurnLocked(extra_scale);
+          result = TakeTurnLocked(extra_scale, raw);
           break;
         }
       }
@@ -317,11 +354,12 @@ namespace mouse_look
     return result;
   }
 
-  Turn MouseLook::TakeTurnLocked(double extra_scale)
+  Turn MouseLook::TakeTurnLocked(double extra_scale, bool raw)
   {
     const double dx = pending_dx_;
     const double dy = pending_dy_;
     pending_dx_ = pending_dy_ = 0.0;
+    if (raw) return Turn{dx, dy};
 
     const double degrees_per_count =
         REXCVAR_GET(pdr_mouse_sensitivity) * kDegreesPerCount * extra_scale;

@@ -14,6 +14,7 @@ REX_EXTERN(__imp__pd_player_tick_third_person); // (prop)
 REX_EXTERN(__imp__pd_player_move_camera_from_pos_rooms); // (pos, up, look, basepos, baserooms)
 REX_EXTERN(__imp__pd_player_choose_third_person_animation); // (chr, crouchpos, ...)
 REX_EXTERN(pd_player_tick_chr_body);            // ()
+REX_EXTERN(__imp__pd_player_render_hud);        // (gdl) -> gdl: the gun, lenses and HUD of a view
 
 // move: the player's movement and view
 REX_EXTERN(__imp__pd_move_process_input); // (allowc1x, allowc1y, allowc1buttons, ignorec2)
@@ -29,7 +30,9 @@ REX_EXTERN(pd_gun_free_gun_mem);     // () gunmemowner = FREE
 
 // artifact / zbuf: light glares, tested with occlusion queries
 REX_EXTERN(pd_artifact_tick);                  // ()
+REX_EXTERN(__imp__pd_zbuf_save_artifact_depths); // (gdl) -> gdl, gun_render before the gun
 REX_EXTERN(pd_zbuf_save_artifact_depths_late); // (gdl, aftergun) -> gdl
+REX_EXTERN(__imp__pd_zbuf_save_artifact_depths_late);
 REX_EXTERN(__imp__pd_artifact_query_visible);  // (pool, query) -> 1 visible, 0 occluded, -1 pending
 
 // model
@@ -42,9 +45,23 @@ REX_EXTERN(pd_collision_test_los_oobok_findclosest); // (from, fromrooms, to, ty
 
 // naudio: the N64 audio library
 REX_EXTERN(__imp__pd_naudio_evtq_next_event); // (lock, evtq, evt) -> microseconds until evt
+REX_EXTERN(pd_naudio_csp_new);                 // (seqp, config): n_alCSPNew
+REX_EXTERN(pd_naudio_lock);                    // (lock)
+REX_EXTERN(pd_naudio_unlock);                  // (lock)
+
+// snd
+REX_EXTERN(__imp__pd_snd_create_seq_player); // (config)
 
 // platform (4J): profiles, sign-in, system message boxes
 REX_EXTERN(__imp__pd_platform_show_message_box); // (box, title, text, button1, button2, user)
+REX_EXTERN(__imp__pd_platform_show_signin_ui);   // (platform)
+
+// unlocks: multiplayer features, cheats
+REX_EXTERN(__imp__pd_mplayer_is_feature_unlocked); // (feature) -> bool
+REX_EXTERN(__imp__pd_cheats_is_unlocked);          // (cheat) -> bool
+
+// title: the start-up screens (legal, logos) before the menu
+REX_EXTERN(__imp__pd_title_tick); // ()
 
 // xdk
 REX_EXTERN(__imp__pd_xdk_ring_space_poll); // () -> nonzero while the ring has no space

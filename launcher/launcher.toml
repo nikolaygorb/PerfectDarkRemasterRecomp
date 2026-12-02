@@ -1,0 +1,296 @@
+# Perfect Dark: the launcher's page for this title (format: thirdparty/rexglue-sdk/docs/launcher.md).
+# The common rows (display, renderer, upscaling, controls, language, log) come from the SDK's
+# launcher/common.toml; rows here with the same key replace them.
+
+[game]
+name = "Perfect Dark"
+required_files = ["assets/default.xex"]
+
+[common]
+enable = ["native_temporal_upscaler", "native_scene_upscale", "native_fsr_sharpness", "native_frame_generation"]
+
+[theme]
+bg = "#061428"
+bg2 = "#020812"
+side = "#06132A"
+panel = "#0B2347"
+panel_hot = "#113163"
+border = "#1D4B8C"
+text = "#B4E6FF"
+dim = "#6E9EC4"
+accent = "#F3E38A"
+accent_hi = "#FFF1AE"
+accent_text = "#0A1A33"
+accent2 = "#5FD7F5"
+warn = "#FFB86B"
+ok = "#7FE0A0"
+display_font = "fonts/ChakraPetch-BoldItalic.ttf"
+tagline = "Recompiled"
+
+[[theme.wordmark]]
+text = "PERFECT"
+size = 26
+tracking = 0.05
+color = "#0B1E3D"
+outline = { color = "#EAF6FF", width = 1.4 }
+shadow = { color = "#9E2033", x = 2.5, y = 2.5 }
+
+[[theme.wordmark]]
+text = "DARK"
+size = 32
+tracking = 0.05
+indent = 30
+color = "#0B1E3D"
+outline = { color = "#EAF6FF", width = 1.4 }
+shadow = { color = "#9E2033", x = 2.5, y = 2.5 }
+
+#------------------------------------------------------------------------------
+# Game
+#------------------------------------------------------------------------------
+
+[[row]]
+page = "Game"
+key = "pdr_cutscene_skip"
+kind = "toggle"
+label = "Skip cutscenes"
+default = true
+help = "A button press skips in-engine cutscenes."
+
+[[row]]
+page = "Game"
+key = "pdr_texture_noise_fix"
+kind = "toggle"
+label = "Texture noise fix"
+default = true
+help = "Removes the grain the remaster's texture filter leaves at higher resolution scales."
+
+[[row]]
+page = "Game"
+key = "pdr_view_bob"
+kind = "toggle"
+label = "Head bob"
+default = true
+help = "The camera sways while walking, as in the original."
+
+[[row]]
+page = "Game"
+key = "pdr_n64_explosions"
+kind = "toggle"
+label = "N64 explosions"
+default = true
+help = "Explosions last as long as on the N64, as in Rare's 2010 update."
+
+[[row]]
+page = "Game"
+key = "pdr_default_auto_aim"
+kind = "toggle"
+label = "Auto-aim by default"
+default = false
+help = "The auto-aim option a new profile starts with."
+
+[[row]]
+page = "Game"
+key = "pdr_skip_live_prompt"
+kind = "toggle"
+label = "Skip the Xbox Live prompt"
+default = true
+help = "Skips the sign-in prompt at start."
+
+[[row]]
+page = "Game"
+key = "pdr_skip_intro"
+kind = "toggle"
+label = "Skip intro"
+default = false
+help = "Starts at the menu, without the Rare and Perfect Dark logos."
+
+[[row]]
+page = "Game"
+key = "pdr_unlock_all_multiplayer"
+kind = "toggle"
+label = "Unlock all multiplayer"
+default = false
+help = "Every Combat Simulator arena, weapon, character and option. Saves are not changed."
+
+[[row]]
+page = "Game"
+key = "pdr_unlock_all_cheats"
+kind = "toggle"
+label = "Unlock all cheats"
+default = false
+help = "Every cheat in the Cheats menu; each still has to be switched on. Saves are not changed."
+
+[[row]]
+page = "Game"
+key = "pdr_tp_enable"
+kind = "toggle"
+label = "Third person"
+default = false
+help = "Over-the-shoulder camera. The key that toggles it while playing is bind_third_person in settings/mapping.toml."
+
+#------------------------------------------------------------------------------
+# Controls
+#------------------------------------------------------------------------------
+
+[[row]]
+page = "Controls"
+key = "bind_third_person"
+file = "mapping"
+kind = "keybind"
+label = "3rd Person Mode key"
+default = "V"
+help = "Toggle third-person camera while playing."
+
+[[row]]
+page = "Controls"
+key = "bind_settings"
+file = "mapping"
+kind = "keybind"
+label = "Setting menu"
+default = "F4"
+disabled = true
+help = "Open the settings menu while playing. This binding cannot be changed in the launcher."
+
+[[row]]
+page = "Controls"
+key = "pdr_mouse_look"
+file = "mapping"
+kind = "toggle"
+label = "Mouse look"
+default = true
+help = "Raw mouse movement turns the camera, 1:1, without stick dead zones or acceleration."
+
+[[row]]
+page = "Controls"
+key = "pdr_mouse_sensitivity"
+file = "mapping"
+kind = "slider"
+label = "Mouse sensitivity"
+min = 0.2
+max = 6.0
+step = 0.1
+decimals = 1
+default = 2.0
+enable_if = { key = "pdr_mouse_look", value = true }
+help = "Camera turn per mouse count: 0.022° × this value, as in Source games."
+
+[[row]]
+page = "Controls"
+key = "pdr_mouse_zoom_scaling"
+file = "mapping"
+kind = "toggle"
+label = "Slower when aiming"
+default = true
+enable_if = { key = "pdr_mouse_look", value = true }
+help = "Scales the mouse down with the zoom while aiming."
+
+[[row]]
+page = "Controls"
+key = "pdr_mouse_invert_y"
+file = "mapping"
+kind = "toggle"
+label = "Invert mouse Y"
+default = false
+enable_if = { key = "pdr_mouse_look", value = true }
+help = "Moving the mouse up looks down."
+
+[[row]]
+page = "Controls"
+key = "pdr_menu_mouse"
+file = "mapping"
+kind = "toggle"
+label = "Mouse in menus"
+default = true
+help = "Point and click in the game's menus."
+
+[[row]]
+page = "Controls"
+key = "pdr_keyboard_prompts"
+file = "mapping"
+kind = "toggle"
+label = "Keyboard prompts"
+default = true
+help = "On-screen button prompts show keyboard keys while you play with the keyboard."
+
+# Advanced Control: the options of Rare's 2010 title update.
+[[row]]
+page = "Controls"
+key = "pdr_secondary_fire_reset"
+file = "mapping"
+kind = "toggle"
+label = "Secondary fire reset"
+default = true
+help = "Weapons go back to their primary function, as in the original. Off keeps your choice."
+
+[[row]]
+page = "Controls"
+key = "pdr_lock_sight"
+file = "mapping"
+kind = "toggle"
+label = "Lock sight"
+default = false
+help = "When not aiming, the crosshair stays in the centre instead of swinging as you turn."
+
+[[row]]
+page = "Controls"
+key = "pdr_aim_sensitivity"
+file = "mapping"
+kind = "slider"
+label = "Aim sensitivity (stick)"
+min = -1
+max = 255
+step = 1
+integer = true
+default = -1
+help = "Stick look speed while aiming. -1 is this version's, 128 the 2010 update's default."
+
+[[row]]
+page = "Controls"
+key = "pdr_southpaw"
+file = "mapping"
+kind = "toggle"
+label = "Southpaw (controller)"
+default = false
+help = "The two sticks swapped: move and strafe on the right."
+
+[[row]]
+page = "Controls"
+key = "pdr_legacy_controls"
+file = "mapping"
+kind = "toggle"
+label = "Legacy (controller)"
+default = false
+help = "Left stick moves and turns, right stick strafes and looks up and down."
+
+[[row]]
+page = "Controls"
+key = "pdr_swap_triggers"
+file = "mapping"
+kind = "toggle"
+label = "Swap triggers (controller)"
+default = false
+help = "Left and right triggers swapped in play."
+
+#------------------------------------------------------------------------------
+# Advanced
+#------------------------------------------------------------------------------
+
+[[row]]
+page = "Advanced"
+key = "pdr_gpu_wait_mode"
+kind = "choice"
+label = "GPU wait"
+choices = [[0, "Spin"], [1, "Yield"], [2, "Sleep"]]
+default = 1
+help = "How the game thread waits for the GPU. Spin is the original (a full CPU core), Yield gives the core away, Sleep naps 200 µs."
+
+[[row]]
+page = "Advanced"
+key = "pdr_render_single_pass"
+kind = "choice"
+label = "Single pass"
+choices = [["auto", "Auto"], ["on", "On"], ["off", "Off"]]
+default = "auto"
+restart = true
+visible_if = { key = "gpu_plugin", value = "native" }
+help = "The game draws 1080p in four strips. Upscalers and frame generation need the whole frame at once: it is then drawn at 720p without the game's own MSAA, and a resolution scale below 1.5× becomes 1.5× (1080p). Auto: when an upscaler or frame generation is chosen at start; turning them on while playing needs a restart."

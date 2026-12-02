@@ -35,6 +35,8 @@ namespace mouse_look
     double pitch; // + = look up (vv_verta grows)
   };
 
+  struct Motion { double x, y; }; // raw counts, positive Y points down
+
   class MouseLook final : public rex::ui::WindowInputListener, public rex::ui::WindowListener
   {
   public:
@@ -44,8 +46,16 @@ namespace mouse_look
     MouseLook &operator=(const MouseLook &) = delete;
 
     // Call once, after the main window has opened. imgui is optional: when
-    // given, the mouse is handed back while an overlay wants it.
-    void Attach(rex::ui::Window *window, rex::ui::ImGuiDrawer *imgui = nullptr);
+    // given, the mouse is handed back while an overlay wants it. overlay_open
+    // is optional too: while it returns true the pointer stays free, since a
+    // locked pointer can't reach an overlay (F4 settings, console) to make it
+    // want the mouse.
+    void Attach(rex::ui::Window *window, rex::ui::ImGuiDrawer *imgui = nullptr,
+                std::function<bool()> overlay_open = nullptr);
+
+    // An ImGui overlay is open or wants the mouse: the game's own mouse
+    // handling (pc_controls) leaves the mouse to it.
+    bool OverlayActive() const;
 
     // pdr_mouse_look is on. Cheap; lets the hook skip its own work.
     bool Enabled() const;
@@ -55,6 +65,8 @@ namespace mouse_look
     // nullopt while the pointer is not ours yet. extra_scale multiplies the
     // turn (zoom).
     std::optional<Turn> Consume(double extra_scale);
+    std::optional<Motion> ConsumeMotion();
+    void SetSuspended(bool suspended);
 
     // rex::ui::WindowInputListener
     void OnMouseMove(rex::ui::MouseEvent &e) override;
@@ -63,6 +75,7 @@ namespace mouse_look
     void OnLostFocus(rex::ui::UISetupEvent &) override;
     void OnGotFocus(rex::ui::UISetupEvent &) override;
     void OnClosing(rex::ui::UIEvent &) override;
+    void OnDestroying(rex::ui::UIEvent &e) override { OnClosing(e); }
 
   private:
     MouseLook() = default;
@@ -82,7 +95,8 @@ namespace mouse_look
 
     UiTask BeginReleaseLocked();
     UiTask BeginEngageLocked();
-    Turn TakeTurnLocked(double extra_scale);
+    std::optional<Turn> ConsumeInternal(double extra_scale, bool raw);
+    Turn TakeTurnLocked(double extra_scale, bool raw);
     bool OverlayWantsMouse() const;
 
     // Call without mu_ held.
@@ -93,10 +107,12 @@ namespace mouse_look
     rex::ui::Window *window_ = nullptr;
     rex::ui::WindowedAppContext *ui_ = nullptr;
     rex::ui::ImGuiDrawer *imgui_ = nullptr;
+    std::function<bool()> overlay_open_;
 
     mutable std::mutex mu_;
     Phase phase_ = Phase::kIdle;
     bool has_focus_ = true;
+    bool suspended_ = false;
     // Set by the UI-thread engage task
     bool captured_ = false;
     rex::ui::Window::CursorVisibility saved_cursor_ = rex::ui::Window::CursorVisibility::kVisible;

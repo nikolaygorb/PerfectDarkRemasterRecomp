@@ -2,24 +2,27 @@
 #
 # Loaded automatically at startup (see OnConfigurePaths in
 # src/perfectdarkremasterrecomp_app.h) and rewritten by the in-game Settings overlay's
-# "Save to config" button. --flag on the command line and REX_* environment
+# "Save to config" button and the launcher (only their own lines).
+# --flag on the command line and REX_* environment
 # variables always override values from this file - see settings/README.md.
 #
 # Flat key = value only
 
-gpu_plugin = "xenos"
+# "native" (SDK native renderer, Vulkan only, early) / "xenos" (Xenos emulation)
+gpu_plugin = "native"
+
 # "any" (d3d12 - win default, vulkan - lin default)
-# "d3d12" / "vulkan" / "d3d11" (Experimental)
-graphics_backend = "any"
+# "d3d11" (experimental) / "d3d12" / "vulkan"
+graphics_backend = "vulkan"
 vsync = true
 resolution_scale = 1
-present_effect = "fsr"
+present_effect = "bilinear"
 present_fsr_sharpness_reduction = 0.3
 present_dither = false
-swap_post_effect = "fxaa"
+swap_post_effect = "none"
 async_shader_compilation = true
 native_2x_msaa = false
-anisotropic_override = 1
+anisotropic_override = 5
 present_fsr_quality_mode = "auto"
 present_fsr_max_upsampling_passes = 1
 present_cas_additional_sharpness = 0.2
@@ -30,8 +33,6 @@ fullscreen = true
 monitor = 0
 resolution = "1920x1080"
 
-texture_cache_memory_limit_soft = 1024
-texture_cache_memory_limit_hard = 4096
 readback_memexport = true
 readback_memexport_fast = true
 readback_resolve  = "fast"
@@ -41,6 +42,13 @@ gpu_allow_invalid_fetch_constants = true
 occlusion_query = "async"
 depth_float24_convert_in_pixel_shader = true
 depth_bias_shader_offset = true
+
+native_resolution_scale = 1
+native_defer_full_resolve_loads = true
+native_temporal_upscaler = "off"
+native_scene_upscale = false
+native_fsr_sharpness = 0.5
+native_frame_generation = "off"
 
 render_target_path_d3d12 = "rtv"
 render_target_path_vulkan = "fbo"
@@ -60,6 +68,7 @@ d3d12_queue_priority = 1
 d3d12_submit_on_primary_buffer_end = true
 d3d12_tessellation_wireframe = false
 
+vulkan_device = -1
 vulkan_log_debug_messages = false
 vulkan_allow_present_mode_immediate = true
 vulkan_allow_present_mode_fifo_relaxed = false
@@ -84,19 +93,27 @@ license_mask = 4294967295
 headless = false
 
 # trace, debug, info, warn, error, critical
-log_level = "error"
+log_level = "info"
 
 # Perf CSV log path (per-frame metrics). Empty = disabled.
 # Only works when REXGLUE_ENABLE_PERF_COUNTERS is defined (non-Release).
 #perf_log_csv = "benchmark.csv"
+#frame_stats_interval = 5
+#thread_sampler_delay = 30
 
 # Enable runtime debug tools (stub sweep, missing function scan).
 # Produces logs/missed_functions.txt and logs/stub_sweep.txt.
 dev_debug_runtime = false
+unregistered_function_log = "unregistered_functions.txt"
+trace_gpu_prefix = "traces"
 
 #### patch ####
 # 0 = busy spin (original), 1 = yield the core, 2 = sleep 200us
 pdr_gpu_wait_mode = 1
+
+# The most game frames per second (60 - 240). The game speed follows real time at any
+# frame rate, so vsync = false does not speed it up.
+pdr_max_logic_hz = 240
 
 # Experimental: ported xenia-canary game-patches "Fix texture noise on
 # NVIDIA GPUs" patch for Perfect Dark (584109C2). Only for Windows
@@ -109,9 +126,25 @@ pdr_tp_offset_x = 35.0
 pdr_tp_offset_y = 15.0
 pdr_tp_offset_z = -170.0
 
+# Accessibility (current profile auto-aim remains the player's choice).
+pdr_view_bob = true
+pdr_default_auto_aim = false
+pdr_cutscene_skip = true
+
+# Explosions last as long as on the N64 (Rare's 2010 update); false: this version's quarter.
+pdr_n64_explosions = true
+
 # Answer the startup "Gamer Profile not online" prompt with "Continue playing offline"
-# instead of showing it. (headless = true would pick "Connect to Xbox LIVE" and hang.)
+# instead of showing it. (headless no= true would pick "Connect to Xbox LIVE" and hang.)
 pdr_skip_live_prompt = true
+
+pdr_skip_intro = false
+
+# Unlock every Combat Simulator arena, weapon, character and option / every cheat
+# (each cheat still has to be switched on). Saves are not changed: turning these
+# off brings back what the profile really has.
+pdr_unlock_all_multiplayer = false
+pdr_unlock_all_cheats = false
 
 # Game language (Xbox locale id). SDK cvar returned for XCONFIG_USER_LANGUAGE,
 # which the game's XGetLanguage reads at startup. Restart after changing it.

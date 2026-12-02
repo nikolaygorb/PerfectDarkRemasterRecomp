@@ -32,11 +32,21 @@ set(PERFECTDARKREMASTERRECOMP_SOURCES
     src/game_cvars.cpp
     src/thread_sampler.cpp
     src/audio/event_queue.cpp
+    src/audio/channel_table.cpp
     src/render/gpu_wait_hook.cpp
     src/render/native_memory_hook.cpp
     src/render/glare_query_wait.cpp
     src/render/graphics_backend.cpp
+    src/render/single_pass.cpp
+    src/render/engine/engine.cpp
+    src/render/engine/scene_probe.cpp
+    src/render/engine/render_hooks.cpp
     src/platform/live_prompt.cpp
+    src/platform/skip_intro.cpp
+    src/platform/signin_ui.cpp
+    src/platform/unlocks.cpp
+    src/mod/advanced_control/advanced_control.cpp
+    src/timing/variable_timestep.cpp
     src/mod/third_person/third_person.cpp
     src/mod/third_person/body.cpp
     src/mod/third_person/body_weapons.cpp
@@ -45,6 +55,10 @@ set(PERFECTDARKREMASTERRECOMP_SOURCES
     src/mod/third_person/hud.cpp
     src/mod/mouse_look/mouse_look.cpp
     src/mod/mouse_look/hook.cpp
+    src/mod/pc_controls/pc_controls.cpp
+    src/mod/pc_controls/hooks.cpp
+    src/mod/pc_controls/menu.cpp
+    src/mod/pc_controls/text.cpp
 )
 
 # Windows resources (icon)
@@ -60,7 +74,15 @@ else()
     add_executable(perfectdarkremasterrecomp ${PERFECTDARKREMASTERRECOMP_SOURCES})
 endif()
 
-rexglue_setup_target(perfectdarkremasterrecomp GPU_PLUGINS xenos)
+rexglue_setup_target(perfectdarkremasterrecomp GPU_PLUGINS xenos native)
+
+rexglue_add_launcher(perfectdarkremasterrecomp ICON_RC src/perfectdarkremasterrecomp.rc)
+
+# Use the runtime's ImGui instance; linking another copy would split its context.
+if(TARGET imgui::imgui)
+    target_include_directories(perfectdarkremasterrecomp PRIVATE
+        $<TARGET_PROPERTY:imgui::imgui,INTERFACE_INCLUDE_DIRECTORIES>)
+endif()
 
 # SDL looks for this file (name set by settings/mapping.toml's
 # hid_mappings_file) next to the exe at startup to fill in gamepads it

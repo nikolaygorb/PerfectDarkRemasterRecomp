@@ -1636,6 +1636,7 @@
 0x82198AD0 = { name = "pd_activemenu_open", size = 0xD0 }
 0x82198BA0 = { name = "pd_libc_strcmp", size = 0x7C }
 0x8219A960 = { name = "pd_activemenutick_tick", size = 0x8E0 }
+0x8219C168 = { name = "pd_mplayer_is_feature_unlocked", size = 0x90 }
 0x8219D1E0 = { name = "pd_cheats_is_unlocked", size = 0x12C }
 0x8219D310 = { name = "pd_cheats_is_active", size = 0x3C }
 0x8219D350 = { name = "pd_cheats_activate", size = 0x12C }
@@ -2400,6 +2401,7 @@
 0x8224CC70 = { name = "pd_utils_normalise", size = 0x8C }
 0x8224DD28 = { name = "pd_vtxstore_allocate", size = 0x228 }
 0x8224DF50 = { name = "pd_vtxstore_free", size = 0xEC }
+0x8224E508 = { name = "pd_snd_create_seq_player", size = 0x64 }
 0x8224E848 = { name = "pd_sched_get_write_artifacts", size = 0x1C }
 0x8224E868 = { name = "pd_sched_get_front_artifacts", size = 0x3C }
 0x8224E918 = { name = "pd_sched_increment_write_artifacts", size = 0x94 }
@@ -2425,12 +2427,16 @@
 0x82257400 = { name = "pd_filemgr_save_or_load", size = 0x58 }
 0x82258BF0 = { name = "pd_platform_message_box_thread", size = 0x2C0 }
 0x82258EB0 = { name = "pd_platform_show_message_box", size = 0x78 }
+0x82259140 = { name = "pd_platform_show_signin_ui", size = 0x110 }
 0x82259C80 = { name = "pd_platform_tick_signin", size = 0x9A8 }
 0x8225E3C8 = { name = "pd_joy_stop_rumble", size = 0x60 }
 0x8225E498 = { name = "pd_playermgr_reset", size = 0xDC }
 0x82267468 = { name = "pd_artifact_query_visible", size = 0x70 }
 0x8226D130 = { name = "pd_naudio_evtq_next_event", size = 0x88 }
+0x8226D2B0 = { name = "pd_naudio_lock", size = 0x50 }
+0x8226D300 = { name = "pd_naudio_unlock", size = 0x8 }
 0x82270B40 = { name = "pd_naudio_csp_voice_handler", size = 0x94 }
+0x822722D0 = { name = "pd_naudio_csp_new", size = 0x1C8 }
 0x82295440 = { name = "pd_libc_random", size = 0x4 }
 0x822A2238 = { name = "pd_mainmenu_screen_ratio", size = 0x190 }
 0x822AD480 = { name = "pd_chr_chranimdebug_select_anim", size = 0xEBC }

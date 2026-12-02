@@ -27,6 +27,7 @@ namespace
   // gets close, eases back out when it is gone.
   float g_fraction = 1.0f;
   bool g_camera_moved = false;
+  Vec3 g_eye{};
 
   // How far along eye -> target the camera can go before it hits a wall (0..1).
   float FreeFraction(PPCContext &ctx, uint8_t *base, const Vec3 &eye, const Vec3 &target,
@@ -113,7 +114,17 @@ REX_HOOK_RAW(pd_player_move_camera_from_pos_rooms)
     g_fraction += (free - g_fraction) * kEaseOut;
   }
   g_camera_moved = true;
+  g_eye = eye;
 
   guest::StoreVec3(base, pos, eye + offset * g_fraction);
   __imp__pd_player_move_camera_from_pos_rooms(ctx, base);
+}
+
+bool third_person::BodyEye(Vec3 &eye)
+{
+  // Pulled in against a wall the camera is at the eyes: first person.
+  if (!g_camera_moved || g_fraction < 0.1f)
+    return false;
+  eye = g_eye;
+  return true;
 }

@@ -17,7 +17,10 @@
 #include "game_patches.h"
 #include "mod/mouse_look/mouse_look.h"
 #include "mod/third_person/third_person.h"
+#include "mod/pc_controls/pc_controls.h"
+#include "render/engine/engine.h"
 #include "render/graphics_backend.h"
+#include "render/single_pass.h"
 #include "thread_sampler.h"
 #include "utils.h"
 
@@ -40,12 +43,15 @@ public:
   void OnPreSetup(rex::RuntimeConfig &config) override
   {
     pdr::LoadGpuPlugin(config);
+    pdr::render::ConfigureSinglePass();
+    pdr::engine::ConfigureRenderer();
   }
 
   // void OnLoadXexImage(std::string& xex_image) override {}
   void OnPostLoadXexImage() override
   {
     game_patches::ApplyTextureNoiseFix();
+    pdr::engine::Initialize();
   }
 
   void OnCreateDialogs(rex::ui::ImGuiDrawer *drawer) override
@@ -56,7 +62,10 @@ public:
 
     // Window exists from this point on. Native mouse look (pdr_mouse_look) only
     // takes the mouse over while the hook in src/mod/mouse_look/hook.cpp runs.
-    mouse_look::MouseLook::Get().Attach(window(), drawer);
+    // While an SDK overlay (F4 settings, console) is open the pointer stays free.
+    mouse_look::MouseLook::Get().Attach(window(), drawer, [this]
+                                        { return HasInteractiveOverlay(); });
+    pc_controls::Attach(window());
   }
 
   void OnPostSetup() override
@@ -81,9 +90,17 @@ public:
 
   void OnShutdown() override
   {
+    pdr::engine::Shutdown();
+    pc_controls::Detach();
 #ifdef REXGLUE_ENABLE_PERF_COUNTERS
     rex::perf::FlushCsv();
 #endif
+  }
+
+  // ReXApp ends the process without OnShutdown: the scene stream stops here.
+  void OnPreTerminateTitle() override
+  {
+    pdr::engine::Shutdown();
   }
 
   void OnConfigurePaths(rex::PathConfig &paths) override

@@ -1,0 +1,103 @@
+# Game-side PC features. No generated C++ or SDK source is patched by hand.
+[[midasm_hook]]
+address = 0x820F068C
+name = "PdrHeadVectors"
+registers = ["r1"]
+
+[[midasm_hook]]
+address = 0x8225FCBC
+name = "PdrAutoAimDefaults"
+registers = ["r9", "r11"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x8225FD2C
+name = "PdrAutoAimRestore"
+registers = ["r4"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x822605EC
+name = "PdrAutoAimProfile"
+registers = ["r11", "r29"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x8224FC24
+name = "PdrClockFloor"
+jump_address_on_true = 0x8224FC38
+
+[[midasm_hook]]
+address = 0x8218C7B4
+name = "PdrLvUpdateExact"
+registers = ["f0"]
+
+[[midasm_hook]]
+address = 0x82160E60
+name = "PdrSmokePool"
+registers = ["r11"]
+
+[[midasm_hook]]
+address = 0x820FDAF4
+name = "PdrKeepGunFunctions"
+jump_address_on_true = 0x820FDB00
+
+[[midasm_hook]]
+address = 0x82107024
+name = "PdrKeepGunFunctions"
+jump_address_on_true = 0x8210706C
+
+[[midasm_hook]]
+address = 0x82172BFC
+name = "PdrKeepGunFunctions"
+jump_address_on_true = 0x82172C08
+
+[[midasm_hook]]
+address = 0x821817C4
+name = "PdrKeepGunFunctions"
+jump_address_on_true = 0x821817D0
+
+[[midasm_hook]]
+address = 0x820F1F54
+name = "PdrAimSensitivity"
+registers = ["r3", "f0"]
+
+[[midasm_hook]]
+address = 0x820F4A20
+name = "PdrAimSensitivity"
+registers = ["r3", "f0"]
+
+[[midasm_hook]]
+address = 0x820F2C3C
+name = "PdrLegacyLook"
+registers = ["r1", "r23"]
+
+[[midasm_hook]]
+address = 0x820F4BA0
+name = "PdrLockSight"
+jump_address_on_true = 0x820F4BB0
+
+[[midasm_hook]]
+address = 0x8226298C
+name = "PdrSinglePassVideoMode"
+jump_address_on_true = 0x822629A8
+
+[[midasm_hook]]
+address = 0x8226112C
+name = "PdrSinglePassSurfaces"
+registers = ["r16", "r27", "r29"]
+
+[[midasm_hook]]
+address = 0x82263398
+name = "PdrSinglePassTileCount"
+registers = ["r3"]
+
+[[midasm_hook]]
+address = 0x822654CC
+name = "PdrSceneCommand"
+registers = ["r30"]
+
+[[midasm_hook]]
+address = 0x820FC984
+name = "PdrPostEndGdl"
+registers = ["r3"]

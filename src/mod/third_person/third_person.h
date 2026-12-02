@@ -14,6 +14,8 @@
 
 #include <cstdint>
 
+#include "../../math/vec3.h"
+
 namespace third_person
 {
   // Registers the toggle hotkey (bind_third_person, default V).
@@ -22,4 +24,8 @@ namespace third_person
   // The current player when the mod applies (enabled, one player, not
   // multiplayer), else 0.
   uint32_t ActivePlayer(const uint8_t *base);
+
+  // Where the body's eyes are while this tick's camera is pulled away from them; false in
+  // first person. The scene stream keeps the body's pixels with the camera (kLockedVolume).
+  bool BodyEye(math::Vec3 &eye);
 } // namespace third_person

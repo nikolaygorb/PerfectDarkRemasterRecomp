@@ -26,6 +26,8 @@
 #include "../../game_cvars.h"
 #include "../../guest/memory.h"
 #include "mouse_look.h"
+#include "../pc_controls/game_state.h"
+#include "../pc_controls/pc_controls.h"
 
 namespace
 {
@@ -62,11 +64,10 @@ namespace
     return std::clamp(scale * REXCVAR_GET(pdr_mouse_zoom_sensitivity), 0.02, 1.0);
   }
 
-  // The player the keyboard and mouse drive: the first one.
   bool IsMousePlayer(const uint8_t *base, uint32_t player)
   {
     return player != 0 &&
-           guest::Load32(base, pd::g_vars::kAddress + pd::g_vars::kPlayers) == player;
+           pc_controls::MousePlayer(base) == player;
   }
 } // namespace
 
@@ -76,14 +77,16 @@ REX_HOOK_RAW(pd_move_process_input)
   __imp__pd_move_process_input(ctx, base);
 
   auto &look = mouse_look::MouseLook::Get();
-  if (!allow_look || !look.Enabled())
+  if (!allow_look || !look.Enabled() || pc_controls::MenuActive())
   {
     return;
   }
   const uint32_t player = pd::g_vars::CurrentPlayer(base);
   if (!IsMousePlayer(base, player) ||
       guest::Load32(base, player + kMoveMode) != kMoveModeWalk ||
-      guest::Load32(base, player + kCameraMode) != kCameraModeDefault)
+      guest::Load32(base, player + kCameraMode) != kCameraModeDefault ||
+      guest::Load16(base, player + kVisionMode) == 2 ||
+      pd::g_vars::TickMode(base) != pd::g_vars::kTickModeNormal)
   {
     return; // the watchdog hands the mouse back to the stick emulation
   }

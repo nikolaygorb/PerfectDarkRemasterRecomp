@@ -29,11 +29,31 @@ REXCVAR_DEFINE_INT32(pdr_gpu_wait_mode, 1, "Performance",
     .range(0, 2)
     .lifecycle(rex::cvar::Lifecycle::kHotReload);
 
+REXCVAR_DEFINE_INT32(pdr_max_logic_hz, 240, "Gameplay",
+                     "The most game frames per second; the main loop waits for the rest. "
+                     "The game speed follows real time at any rate, so vsync = false no "
+                     "longer speeds it up. Above 240 the game would see frames of no time")
+    .range(60, 240)
+    .lifecycle(rex::cvar::Lifecycle::kHotReload);
+
 REXCVAR_DEFINE_INT32(pdr_glare_query_wait_ms, 30, "GPU",
                      "Light glares read their occlusion queries three frames later. With "
                      "occlusion_query = async or strict, wait up to this long for a result "
                      "that is not ready yet instead of hiding the glare, 0 = don't wait")
     .range(0, 100)
+    .lifecycle(rex::cvar::Lifecycle::kHotReload);
+
+// Native scene stream (src/render/engine): FSR / XeSS / DLSS and frame generation.
+REXCVAR_DEFINE_STRING(pdr_render_single_pass, "auto", "Render/Engine",
+                      "Draw the frame in one pass at 720p instead of four 1080p strips (predicated "
+                      "tiling), without the game's MSAA. Temporal upscalers and frame generation need "
+                      "it. auto: when an upscaler, frame generation or native_scene_frames is set at "
+                      "start; native_resolution_scale below 1.5 is raised to 1.5 (1080p) then")
+    .allowed({"auto", "on", "off"})
+    .lifecycle(rex::cvar::Lifecycle::kRequiresRestart);
+REXCVAR_DEFINE_BOOL(pdr_engine_scene_auto_opaque, false, "Render/Engine",
+                    "The SDK snapshots the scene before its first blended draw: the reactive mask "
+                    "(translucent pixels) for FSR and XeSS (experimental: red in native_scene_debug 4)")
     .lifecycle(rex::cvar::Lifecycle::kHotReload);
 
 REXCVAR_DEFINE_BOOL(pdr_tp_enable, false, "Gameplay",
@@ -86,6 +106,57 @@ REXCVAR_DEFINE_DOUBLE(pdr_mouse_zoom_sensitivity, 1.0, "Mouse",
 REXCVAR_DEFINE_BOOL(pdr_skip_live_prompt, false, "Gameplay",
                     "Answer the startup \"Gamer Profile not online\" prompt with "
                     "\"Continue playing offline\" (headless would pick \"Connect\" and hang)");
+
+REXCVAR_DEFINE_BOOL(pdr_skip_intro, false, "Gameplay",
+                    "Start at the menu: the legal screen only until the game has loaded, no Rare "
+                    "and Perfect Dark logos");
+
+REXCVAR_DEFINE_BOOL(pdr_unlock_all_multiplayer, false, "Gameplay",
+                    "Every Combat Simulator arena, weapon, character and option is unlocked "
+                    "(saves are not changed)");
+REXCVAR_DEFINE_BOOL(pdr_unlock_all_cheats, false, "Gameplay",
+                    "Every cheat is available in the Cheats menu; each still has to be switched "
+                    "on (saves are not changed)");
+
+REXCVAR_DEFINE_BOOL(pdr_menu_mouse, true, "PC Controls", "Mouse navigation in game menus");
+REXCVAR_DEFINE_BOOL(pdr_keyboard_prompts, true, "PC Controls",
+                    "Show keyboard bindings in the mouse player's instructions");
+REXCVAR_DEFINE_BOOL(pdr_view_bob, true, "Accessibility", "Camera movement from walking and breathing");
+REXCVAR_DEFINE_BOOL(pdr_default_auto_aim, false, "Accessibility",
+                    "Auto-aim in new profiles and restored control defaults");
+REXCVAR_DEFINE_BOOL(pdr_cutscene_skip, true, "Accessibility",
+                    "Skip a cutscene with a new left click or controller A press");
+REXCVAR_DEFINE_BOOL(pdr_mouse_devices, true, "PC Controls",
+                    "Mouse steering for the CamSpy, hoverbike and guided Slayer rocket");
+REXCVAR_DEFINE_DOUBLE(pdr_mouse_device_sensitivity, 1.0, "PC Controls",
+                      "Mouse steering sensitivity for remote devices and vehicles")
+    .range(0.1, 5.0);
+REXCVAR_DEFINE_INT32(pdr_deadzone_left, 30, "PC Controls", "In-game left stick dead zone, percent")
+    .range(0, 30);
+REXCVAR_DEFINE_INT32(pdr_deadzone_right, 30, "PC Controls", "In-game right stick dead zone, percent")
+    .range(0, 30);
+
+// Rare's 2010 title update options (src/mod/advanced_control/).
+REXCVAR_DEFINE_BOOL(pdr_n64_explosions, true, "Gameplay",
+                    "Explosions last as long as on the N64, as in Rare's 2010 update; false: as in "
+                    "this version (about a quarter as long)");
+REXCVAR_DEFINE_BOOL(pdr_secondary_fire_reset, true, "Advanced Control",
+                    "Weapons go back to their primary function where the game resets them (the "
+                    "original); false keeps each weapon's chosen function");
+REXCVAR_DEFINE_BOOL(pdr_lock_sight, false, "Advanced Control",
+                    "When not aiming, the crosshair stays in the centre (or on an auto-aim target) "
+                    "instead of swinging as you turn");
+REXCVAR_DEFINE_INT32(pdr_aim_sensitivity, -1, "Advanced Control",
+                     "Stick look speed while aiming, 0-255 (128 = the update's default); -1 = this "
+                     "version's fixed speed")
+    .range(-1, 255);
+REXCVAR_DEFINE_BOOL(pdr_southpaw, false, "Advanced Control",
+                    "Controller: the two sticks swapped (move and strafe on the right)");
+REXCVAR_DEFINE_BOOL(pdr_legacy_controls, false, "Advanced Control",
+                    "Controller: left stick moves and turns, right stick strafes and looks up/down, "
+                    "left stick aims (with Southpaw: only the up/down axes swapped)");
+REXCVAR_DEFINE_BOOL(pdr_swap_triggers, false, "Advanced Control",
+                    "Controller: the left and right triggers swapped in play");
 
 // Enable runtime debug tools (stub sweep, missing function scan)
 REXCVAR_DEFINE_BOOL(dev_debug_runtime, false, "Debug",
