@@ -26,6 +26,14 @@ The game's PowerPC code is translated into C++ and compiled. There is no emulato
 - A launcher (`perfectdarkremasterrecomp_launcher.exe`) to pick the main
   settings and start the game.
 
+## Project completion
+
+The project has reached its intended final state and is playable from start to finish.
+
+As a personal hobby project, it is maintained on a best-effort basis, with fixes and improvements made as time permits.
+
+Bug reports are welcome. Please follow the README instructions before reporting an issue and include relevant logs, reproduction steps, and system specifications. Individual technical support is not provided.
+
 ## Requirements
 
 - CMake 3.25+, Ninja, and Clang/LLVM. MSVC alone won't build this.

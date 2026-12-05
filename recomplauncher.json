@@ -1,0 +1,61 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Perfect Dark Recomp",
+  "repo": "nikolaygorb/PerfectDarkRemasterRecomp",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "Your own copy of Perfect Dark (XBLA) (Xbox 360): the extracted folder with default.xex and DataFiles.",
+      "help": "Title ID 584109C2, Media ID 3077A693. Extract your own copy first (XBLA package, no disc image), then pick the folder that holds default.xex.",
+      "formats": [
+        {
+          "type": "folder"
+        }
+      ],
+      "check": {
+        "ids": [
+          "584109C2"
+        ]
+      },
+      "into": "assets",
+      "contains": [
+        "default.xex",
+        "DataFiles"
+      ]
+    }
+  ],
+  "start": {
+    "program": [
+      "perfectdarkremasterrecomp_launcher.exe",
+      "perfectdarkremasterrecomp_launcher"
+    ],
+    "env": {
+      "REX_USER_DATA_ROOT": "{data}/user",
+      "REX_CACHE_ROOT": "{data}/cache"
+    }
+  },
+  "saves": [
+    "{data}/user"
+  ],
+  "folders": {
+    "logs": [
+      {
+        "path": "{install}/logs"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "logs",
+      "label": "Open Logs Folder",
+      "open": "logs",
+      "help": "If the game crashes, attach the newest .log from this folder to your GitHub issue."
+    }
+  ],
+  "looks": {
+    "allowed": false,
+    "reason": "The game has its own renderer, upscalers and frame generation; injected post-processing is not supported."
+  }
+}
