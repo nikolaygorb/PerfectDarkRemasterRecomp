@@ -38,6 +38,9 @@ set(PERFECTDARKREMASTERRECOMP_SOURCES
     src/render/glare_query_wait.cpp
     src/render/graphics_backend.cpp
     src/render/single_pass.cpp
+    src/render/ultrawide/aspect.cpp
+    src/render/ultrawide/layout.cpp
+    src/render/ultrawide/hud_hooks.cpp
     src/render/engine/engine.cpp
     src/render/engine/scene_probe.cpp
     src/render/engine/render_hooks.cpp
@@ -46,6 +49,7 @@ set(PERFECTDARKREMASTERRECOMP_SOURCES
     src/platform/signin_ui.cpp
     src/platform/unlocks.cpp
     src/mod/advanced_control/advanced_control.cpp
+    src/timing/frame_rate.cpp
     src/timing/variable_timestep.cpp
     src/mod/third_person/third_person.cpp
     src/mod/third_person/body.cpp

@@ -22,6 +22,7 @@
 #include "render/graphics_backend.h"
 #include "render/single_pass.h"
 #include "thread_sampler.h"
+#include "timing/frame_rate.h"
 #include "utils.h"
 
 #ifdef REXGLUE_ENABLE_PERF_COUNTERS
@@ -71,6 +72,7 @@ public:
   void OnPostSetup() override
   {
     utils::LoadSettingsFiles();
+    pdr::timing::InitializeFrameRate();
     pdr::StartThreadSampler();
 
 #ifdef REXGLUE_ENABLE_PERF_COUNTERS

@@ -12,6 +12,7 @@ namespace pd::renderer
   constexpr uint32_t kNormVs = 528;    // vs "vs_main_norm": the same with normals
   constexpr uint32_t kFrameWidth = 596;  // u32 back buffer size
   constexpr uint32_t kFrameHeight = 600;
+  constexpr uint32_t kViewport = 604;  // D3DVIEWPORT9 of the last display list viewport
   constexpr uint32_t kTileCount = 660; // u32 predicated tiles this frame (query slots)
   constexpr uint32_t kDevice = 11728;  // D3D device
 

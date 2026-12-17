@@ -1,5 +1,7 @@
 #include "game_cvars.h"
 
+#include "timing/frame_rate.h"
+
 REXCVAR_DEFINE_STRING(graphics_backend, "any", "GPU",
                       "Graphics API backend: any, d3d12, vulkan, d3d11 (experimental)")
     .allowed({"any", "d3d12", "d3d11", "vulkan"});
@@ -25,15 +27,15 @@ REXCVAR_DEFINE_INT32(pdr_sample_threads_duration_s, 10, "Debug",
 
 REXCVAR_DEFINE_INT32(pdr_gpu_wait_mode, 1, "Performance",
                      "Pause between polls while the game waits for free command-buffer space: "
-                     "0 = busy spin (original), 1 = yield the core, 2 = sleep 200us")
-    .range(0, 2)
+                     "0 = busy spin (original), 1 = yield the core, 2 = sleep 200us, "
+                     "3 = 64 CPU pauses (stays on the core, sees the free space soonest)")
+    .range(0, 3)
     .lifecycle(rex::cvar::Lifecycle::kHotReload);
 
-REXCVAR_DEFINE_INT32(pdr_max_logic_hz, 240, "Gameplay",
-                     "The most game frames per second; the main loop waits for the rest. "
-                     "The game speed follows real time at any rate, so vsync = false no "
-                     "longer speeds it up. Above 240 the game would see frames of no time")
-    .range(60, 240)
+REXCVAR_DEFINE_INT32(pdr_target_fps, pdr::timing::kConsoleFps, "Gameplay",
+                     "Frame-rate cap, with and without vsync. The game speed follows real time "
+                     "at any rate")
+    .range(pdr::timing::kMinFps, pdr::timing::kMaxFps)
     .lifecycle(rex::cvar::Lifecycle::kHotReload);
 
 REXCVAR_DEFINE_INT32(pdr_glare_query_wait_ms, 30, "GPU",

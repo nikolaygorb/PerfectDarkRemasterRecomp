@@ -83,6 +83,12 @@ name = "PdrSinglePassVideoMode"
 jump_address_on_true = 0x822629A8
 
 [[midasm_hook]]
+address = 0x82262990
+name = "PdrUltrawideVideoMode"
+registers = ["r11"]
+after_instruction = true
+
+[[midasm_hook]]
 address = 0x8226112C
 name = "PdrSinglePassSurfaces"
 registers = ["r16", "r27", "r29"]
@@ -93,9 +99,20 @@ name = "PdrSinglePassTileCount"
 registers = ["r3"]
 
 [[midasm_hook]]
+address = 0x822654C0
+name = "PdrLayoutCommand"
+registers = ["r30"]
+
+[[midasm_hook]]
 address = 0x822654CC
 name = "PdrSceneCommand"
 registers = ["r30"]
+
+[[midasm_hook]]
+address = 0x8215A460
+name = "PdrIrLensWidth"
+registers = ["f30"]
+after_instruction = true
 
 [[midasm_hook]]
 address = 0x820FC984

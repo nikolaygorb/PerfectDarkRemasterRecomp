@@ -6,21 +6,18 @@
 // loop advanced the game by 1/60 s, so without vsync the game ran at fps / 60 of its speed.
 
 #include <algorithm>
-#include <chrono>
-#include <thread>
 
 #include <rex/hook.h>
 
 #include "../game/g_vars.h"
-#include "../game_cvars.h"
 #include "../guest/memory.h"
+#include "frame_rate.h"
 
 REX_EXTERN(__imp__sub_8214D6C8);
 
 namespace
 {
   using namespace pd::g_vars;
-  using Clock = std::chrono::steady_clock;
 
   constexpr double kClockTicksPerFrame60 = 781250.0;
   constexpr double kClockTicksPerFrame240 = 195312.5;
@@ -28,21 +25,6 @@ namespace
 
   // lv_tick runs on the same thread as sub_8214D6C8, right after it.
   float g_update_scale = 1.0f;
-
-  // Sleeps until a frame at pdr_max_logic_hz is over; the last millisecond is spun, as a
-  // sleep can overshoot.
-  void WaitForNextFrame()
-  {
-    static Clock::time_point last;
-    const auto period = std::chrono::duration<double>(1.0 / REXCVAR_GET(pdr_max_logic_hz));
-    const auto target = last + std::chrono::duration_cast<Clock::duration>(period);
-    constexpr auto kSpin = std::chrono::milliseconds(1);
-    if (Clock::now() + kSpin < target)
-      std::this_thread::sleep_until(target - kSpin);
-    while (Clock::now() < target)
-      std::this_thread::yield();
-    last = Clock::now();
-  }
 
   // After a normal pass of sub_8214D6C8 (which leaves mininc60 at 1; the paused and reset
   // passes leave it at 0).
@@ -75,7 +57,7 @@ namespace
 REX_HOOK_RAW(sub_8214D6C8)
 {
   g_update_scale = 1.0f;
-  WaitForNextFrame();
+  pdr::timing::PaceFrame();
   guest::Store32(base, kAddress + kMinInc60, 0);
   __imp__sub_8214D6C8(ctx, base);
   if (guest::Load32(base, kAddress + kMinInc60) == 1)

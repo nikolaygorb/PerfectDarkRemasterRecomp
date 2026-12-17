@@ -13,7 +13,7 @@ REXCVAR_DECLARE(int32_t, pdr_sample_threads_after_s);
 REXCVAR_DECLARE(int32_t, pdr_sample_threads_duration_s);
 REXCVAR_DECLARE(int32_t, pdr_gpu_wait_mode);
 REXCVAR_DECLARE(int32_t, pdr_glare_query_wait_ms);
-REXCVAR_DECLARE(int32_t, pdr_max_logic_hz);
+REXCVAR_DECLARE(int32_t, pdr_target_fps);
 REXCVAR_DECLARE(std::string, pdr_render_single_pass);
 REXCVAR_DECLARE(bool, pdr_engine_scene_auto_opaque);
 REXCVAR_DECLARE(bool, pdr_tp_enable);

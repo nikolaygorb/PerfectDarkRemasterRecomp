@@ -1,0 +1,124 @@
+# PerfectDarkRemasterRecomp - input mapping settings
+#
+# Loaded automatically at startup in addition to hardware.toml (see
+# OnConfigurePaths in src/perfectdarkremasterrecomp_app.h). --flag on the command line and
+# REX_* environment variables always override values from this file.
+#
+# Gamepad button layouts (DualShock 4 / DualSense / Xbox / Switch Pro, etc.)
+# are auto-mapped to the Xbox 360 layout by SDL - there is nothing to
+# configure for that here. These three cvars only select/tune the backend.
+#
+# Flat key = value only
+
+# "" is rejected by this cvar's validator (logs a warning, falls back to
+# compiled default) - must be an explicit value: "sdl", "xinput", or "nop"
+# (input disabled). "sdl" is what's actually in use, confirmed via the
+# startup log line "SDL input driver initialized successfully".
+input_backend = "sdl"
+
+# Path to a custom HID remap file used to fill in gamepads SDL doesn't
+# already recognize, or "" to skip it. "gamecontrollerdb.txt" matches the
+# file CMakeLists.txt stages next to the exe from settings/gamecontrollerdb.txt
+# (sourced from https://github.com/mdqinc/SDL_GameControllerDB).
+hid_mappings_file = "gamecontrollerdb.txt"
+
+# Route the controller Guide/PS button to the guest.
+guide_button = true
+
+# Keyboard+mouse run in parallel with a physical gamepad, not instead of it -
+# the SDK always merges every assigned device's input for guest user 0
+# (see rex::input::MergeInto). mnk_mode turns on keyboard-as-controller;
+# mnk_mouse additionally routes mouse movement to the right stick.
+mnk_mode = true
+mnk_mouse = true
+mnk_sensitivity = 1.0
+
+# Native mouse look (src/mod/mouse_look/): on foot the mouse turns the camera
+# directly - 1:1, without the game's stick dead zone and response curve.
+# In menus the mouse is a pointer (pdr_menu_mouse); the CamSpy, hoverbike and
+# guided rocket are steered by pdr_mouse_devices below. With those off the
+# mouse falls back to the emulated right stick above (mnk_sensitivity).
+pdr_mouse_look = true
+# Camera turn per mouse count = 0.022 deg x this (same scale as Source games).
+pdr_mouse_sensitivity = 2.0
+pdr_mouse_invert_x = false
+pdr_mouse_invert_y = false
+# Scale the turn with the zoom FOV; pdr_mouse_zoom_sensitivity is an extra
+# factor on top while zoomed in.
+pdr_mouse_zoom_scaling = true
+pdr_mouse_zoom_sensitivity = 1.0
+
+# ─────────────────────────────────────────────────────────────
+# Keyboard bindings (default values)
+# ─────────────────────────────────────────────────────────────
+# Format: comma-separated list of keys, optional modifiers (Shift+, Ctrl+, Alt+)
+# Mouse buttons: LMB, RMB, MMB, MB4, MB5 (side buttons); wheel: WheelUp, WheelDown
+
+# Controller buttons
+keybind_a = "Semicolon,Space"          # A button
+keybind_b = "Quote,Backspace,C"        # B button
+keybind_x = "Q"                        # X button
+keybind_y = "E"                        # Y button
+
+# Triggers (analog)
+keybind_left_trigger = "I,RMB"         # Left trigger (aim)
+keybind_right_trigger = "O,LMB"        # Right trigger (fire)
+
+# Shoulder buttons
+keybind_left_shoulder = "1,R"          # Left shoulder (LB)
+keybind_right_shoulder = "3,T"         # Right shoulder (RB)
+
+# Left stick (analog)
+keybind_lstick_up = "W"                # Left stick up
+keybind_lstick_down = "S"              # Left stick down
+keybind_lstick_left = "A"              # Left stick left
+keybind_lstick_right = "D"             # Left stick right
+keybind_lstick_press = "F"             # Left stick press (L3)
+
+# Right stick (analog)
+keybind_rstick_up = "Up"               # Right stick up
+keybind_rstick_down = "Down"           # Right stick down
+keybind_rstick_left = "Left"           # Right stick left
+keybind_rstick_right = "Right"         # Right stick right
+keybind_rstick_press = "K"             # Right stick press (R3)
+
+# D-pad
+keybind_dpad_up = "Shift+Up"           # D-pad up
+keybind_dpad_down = "Shift+Down"       # D-pad down
+keybind_dpad_left = "Shift+Left"       # D-pad left
+keybind_dpad_right = "Shift+Right"     # D-pad right
+
+# Special buttons
+keybind_back = "Z,Tab"                 # Back button
+keybind_start = "X,Return"             # Start button
+keybind_guide = ""                     # Guide button (empty = disabled)
+
+
+
+# Mod hotkeys
+bind_third_person = "V"                # Toggle third-person camera (pdr_tp_*)
+
+# PC controls (src/mod/pc_controls/, implemented by game-side hooks).
+# Point and click in game menus: LMB select, RMB back, wheel scrolls.
+pdr_menu_mouse = true
+# Button prompts in game texts show the bound keys while playing on keyboard.
+pdr_keyboard_prompts = true
+# Mouse steering for the CamSpy, hoverbike and guided Slayer rocket.
+pdr_mouse_devices = true
+pdr_mouse_device_sensitivity = 1.0
+# 30 retains the original game's response; smaller values reduce its dead zone.
+pdr_deadzone_left = 30
+pdr_deadzone_right = 30
+
+# Advanced Control, the options of Rare's 2010 title update (src/mod/advanced_control/).
+# false keeps each weapon's chosen function (secondary fire) instead of resetting it.
+pdr_secondary_fire_reset = true
+# Not aiming, the crosshair stays centred instead of swinging as you turn.
+pdr_lock_sight = false
+# Stick look speed while aiming, 0-255 (128 = the update's default); -1 = this version's.
+pdr_aim_sensitivity = -1
+# Controller layouts (a gamepad only, not in menus): Southpaw swaps the sticks, Legacy
+# turns with the left stick and strafes with the right, both: only up/down swapped.
+pdr_southpaw = false
+pdr_legacy_controls = false
+pdr_swap_triggers = false

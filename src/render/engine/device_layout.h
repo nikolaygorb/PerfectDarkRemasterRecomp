@@ -14,6 +14,7 @@ namespace pdr::engine
   inline constexpr uint32_t kConstantBegin = 1920; // VS float constants c0..c255 (big-endian)
   inline constexpr uint32_t kMinClipRegister = 250; // MinClip of 4J's vertex shaders
   inline constexpr uint32_t kViewport = 12824;      // floats x, y, width, height, min z, max z
+  inline constexpr uint32_t kScissorRect = 12852;   // s32 left, top, right, bottom
   inline constexpr uint32_t kVertexShader = 12872;
 
   struct DeviceSnapshot

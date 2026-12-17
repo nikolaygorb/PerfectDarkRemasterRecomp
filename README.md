@@ -107,8 +107,14 @@ All SDK rendering options are described in [`settings/faq.md`](settings/faq.md).
 
 - **Frame rate** — the game clock advances at least one 60 Hz frame per pass of
   the main loop, so without vsync it ran faster the higher the frame rate. It
-  now follows real time; `pdr_max_logic_hz` (60-240, default 240) is the most
-  game frames per second. Code in [`src/timing/`](src/timing/variable_timestep.cpp).
+  now follows real time, and `pdr_target_fps` (30-240, default 60; **Framerate
+  limit** in the launcher) caps the frame rate with and without vsync. Code in
+  [`src/timing/`](src/timing/variable_timestep.cpp).
+- **Ultrawide** — with an ultrawide `resolution` the world shows more at the
+  sides, up to 32:9; HUD and menus stay 16:9 in the centre. `display_aspect`
+  (**Aspect ratio** in the launcher) is `auto`, `original` (16:9) or a fixed
+  ratio, and changes while the game runs. Code in
+  [`src/render/ultrawide/`](src/render/ultrawide/layout.h).
 - **Mouse look and PC controls** — the mouse turns the camera directly; menus
   work with the mouse, keyboard keys show in on-screen prompts, stick dead
   zones are below the game's 30%. Code in [`src/mod/`](src/mod/).

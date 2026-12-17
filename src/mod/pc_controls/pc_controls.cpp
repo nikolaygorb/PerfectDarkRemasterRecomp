@@ -11,6 +11,7 @@
 #include <utility>
 
 #include <rex/cvar.h>
+#include <rex/ui/display_aspect.h>
 #include <rex/ui/window.h>
 #include <rex/ui/window_listener.h>
 
@@ -106,8 +107,11 @@ namespace pc_controls
         if (!menu || !window) return;
         const float width = std::max(1.0f, float(window->GetActualPhysicalWidth()));
         const float height = std::max(1.0f, float(window->GetActualPhysicalHeight()));
-        const float picture_w = std::min(width, height * 16.0f / 9.0f);
-        const float picture_h = picture_w * 9.0f / 16.0f;
+        // Menus are 16:9 in the middle of a frame that may be wider.
+        const auto drawn = rex::ui::display_aspect::GetTitleFrameAspect();
+        const float frame_aspect = drawn.valid() ? float(drawn.value()) : 16.0f / 9.0f;
+        const float picture_h = std::min(height, width / frame_aspect);
+        const float picture_w = picture_h * 16.0f / 9.0f;
         const float x = (event.x() - (width - picture_w) * 0.5f) * 640.0f / picture_w;
         const float y = (event.y() - (height - picture_h) * 0.5f) * 220.0f / picture_h;
         pointer.dx += x - pointer.x;

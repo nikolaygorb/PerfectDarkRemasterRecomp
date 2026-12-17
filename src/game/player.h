@@ -15,9 +15,15 @@ namespace pd::player
   constexpr uint32_t kSpeedSideways = 368; // f32, -1..1
   constexpr uint32_t kSpeedForwards = 376; // f32, -1..1
   constexpr uint32_t kHands = 1632;        // struct hand hands[2]
+  constexpr uint32_t kViewWidth = 1624;  // s16, the view in the game's 640x220 pixels
+  constexpr uint32_t kViewHeight = 1626; // s16
+  constexpr uint32_t kViewLeft = 1628;   // s16
   constexpr uint32_t kGunMemOwner = 5650; // u8, gunctrl.gunmemowner (GunMemOwner)
+  constexpr uint32_t kCrossPos = 5768;         // f32 x, y: the crosshair, same pixels
   constexpr uint32_t kWorldToScreenMtx = 5992; // Mtxf *: world -> eye
   constexpr uint32_t kPerspectiveMtxf = 6012;  // Mtxf *: the display list's projection
+  constexpr uint32_t kFovY = 6268;   // f32, degrees
+  constexpr uint32_t kAspect = 6272; // f32, width / height of the view's camera
   constexpr uint32_t kHasChrBody = 6640;
   constexpr uint32_t kGunMem2 = 7164; // set while a solo-made body holds the gun memory
 

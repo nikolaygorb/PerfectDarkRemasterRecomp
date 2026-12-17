@@ -3,24 +3,16 @@
 // original poll is a few nops, so the render thread spins flat out while the emulated
 // GPU is behind. Only the pause between polls changes; the result is untouched.
 #include <chrono>
-#include <thread>
 
 #include <rex/hook.h>
 #include <rex/logging.h>
+#include <rex/system/gpu_ring_wait.h>
 
 #include "../game/functions.h"
 #include "../game_cvars.h"
 
 namespace
 {
-  enum GpuWaitMode : int32_t
-  {
-    kBusySpin = 0,
-    kYield = 1,
-    kSleep = 2,
-  };
-
-  constexpr std::chrono::microseconds kSleepPause{200};
   constexpr std::chrono::seconds kStatsWindow{5};
 
   // The poll is only called while the ring has too little space, so calls close together form
@@ -69,15 +61,6 @@ REX_HOOK_RAW(pd_xdk_ring_space_poll)
   if (ctx.r3.u32 == 0)
     return;
 
-  switch (REXCVAR_GET(pdr_gpu_wait_mode))
-  {
-  case kYield:
-    std::this_thread::yield();
-    break;
-  case kSleep:
-    std::this_thread::sleep_for(kSleepPause);
-    break;
-  default:
-    break;
-  }
+  // The SDK's pause between polls (rex/system/gpu_ring_wait.h).
+  rex::system::PauseGpuRingWaitPoll(REXCVAR_GET(pdr_gpu_wait_mode));
 }

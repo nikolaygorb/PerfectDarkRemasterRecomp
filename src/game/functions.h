@@ -15,6 +15,12 @@ REX_EXTERN(__imp__pd_player_move_camera_from_pos_rooms); // (pos, up, look, base
 REX_EXTERN(__imp__pd_player_choose_third_person_animation); // (chr, crouchpos, ...)
 REX_EXTERN(pd_player_tick_chr_body);            // ()
 REX_EXTERN(__imp__pd_player_render_hud);        // (gdl) -> gdl: the gun, lenses and HUD of a view
+REX_EXTERN(__imp__pd_player_render_health_bar); // (gdl) -> gdl
+REX_EXTERN(__imp__pd_player_get_aspect_ratio);  // () -> f1: the view's width / height
+
+// lv, vi: a frame's display list, the camera's frustum
+REX_EXTERN(__imp__pd_lv_render);           // (gdl) -> gdl
+REX_EXTERN(pd_vi_set_fov_aspect_and_size); // (f1 fovy, f2 aspect, r5 width, r6 height)
 
 // move: the player's movement and view
 REX_EXTERN(__imp__pd_move_process_input); // (allowc1x, allowc1y, allowc1buttons, ignorec2)
@@ -25,8 +31,19 @@ REX_EXTERN(pd_playermgr_create_weapon); // (hand)
 
 // gun: the first-person weapon
 REX_EXTERN(__imp__pd_gun_render);    // (&gdl)
+REX_EXTERN(__imp__pd_gun_draw_hud);   // (gdl) -> gdl: ammo, weapon function
+REX_EXTERN(__imp__pd_gun_draw_sight); // (gdl) -> gdl: the crosshair
 REX_EXTERN(pd_gun_get_weapon_num);   // (hand) -> weapon
 REX_EXTERN(pd_gun_free_gun_mem);     // () gunmemowner = FREE
+
+// 2D over a view or the frame
+REX_EXTERN(__imp__pd_sight_draw_target_box);    // (gdl, target, label, time) -> gdl
+REX_EXTERN(__imp__pd_hudmsg_hudmsgs_render);    // (gdl) -> gdl: messages, subtitles, timers
+REX_EXTERN(__imp__pd_training_render_hud);      // (gdl) -> gdl
+REX_EXTERN(__imp__pd_view_draw_eyespy_metrics); // (gdl) -> gdl: the CamSpy's readouts
+REX_EXTERN(__imp__pd_view_draw_ir_binoculars);  // (gdl) -> gdl: black around the IR scanner's eyepieces
+REX_EXTERN(__imp__pd_menu_render);              // (gdl) -> gdl
+REX_EXTERN(__imp__pd_credits_draw);             // (gdl) -> gdl
 
 // artifact / zbuf: light glares, tested with occlusion queries
 REX_EXTERN(pd_artifact_tick);                  // ()
