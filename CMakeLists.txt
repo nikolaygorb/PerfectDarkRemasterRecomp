@@ -34,6 +34,7 @@ set(PERFECTDARKREMASTERRECOMP_SOURCES
     src/audio/event_queue.cpp
     src/audio/channel_table.cpp
     src/render/gpu_wait_hook.cpp
+    src/render/shader_prepare_hooks.cpp
     src/render/native_memory_hook.cpp
     src/render/glare_query_wait.cpp
     src/render/graphics_backend.cpp
